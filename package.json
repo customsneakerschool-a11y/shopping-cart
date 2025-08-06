@@ -1,0 +1,37 @@
+{
+  "name": "custom-sneaker-school-shopping-cart",
+  "version": "1.0.0",
+  "description": "Complete shopping cart system for Custom Sneaker School with Square, MoonPay, and Systeme.io integration",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "test": "echo 'Testing complete shopping cart system...'"
+  },
+  "keywords": [
+    "shopping-cart",
+    "ecommerce",
+    "square-payments",
+    "moonpay",
+    "systeme-io",
+    "custom-sneakers",
+    "subscription-management",
+    "payment-processing"
+  ],
+  "author": "Custom Sneaker School",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/customsneakerschool/shopping-cart"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+} 

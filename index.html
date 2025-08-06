@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Sneaker School - Shopping Cart</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Square Web Payments SDK -->
+    <script src="https://sandbox.web.squarecdn.com/v1/square.js"></script>
+    <!-- MoonPay SDK -->
+    <script src="https://onramp.money/static/sdk.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Custom Sneaker School</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#sneakers" class="nav-link">Sneakers</a>
+                    <a href="#courses" class="nav-link">Courses</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#admin" class="nav-link">Admin</a>
+                </nav>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Custom Sneaker School</h2>
+                    <p>Professional custom sneaker designs, courses, and services</p>
+                    <div class="hero-buttons">
+                        <a href="#sneakers" class="cta-btn">Shop Sneakers</a>
+                        <a href="#courses" class="cta-btn secondary">View Courses</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sneakers Section -->
+        <section id="sneakers" class="catalog">
+            <div class="container">
+                <h2 class="section-title">Custom Sneaker Concepts</h2>
+                <p class="section-subtitle">Unique 1 of 1 designs - Limited availability</p>
+                <div class="filters">
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="sneakers">Custom Sneakers</option>
+                        <option value="services">Services</option>
+                        <option value="courses">Courses</option>
+                    </select>
+                    <select id="sortFilter" class="filter-select">
+                        <option value="name">Sort by Name</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="courses">
+            <div class="container">
+                <h2 class="section-title">Online Courses</h2>
+                <p class="section-subtitle">Learn the art of custom sneaker design</p>
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Course options will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2 class="section-title">Services</h2>
+                <p class="section-subtitle">Professional design consultation and invoice creation</p>
+                <div class="services-grid" id="servicesGrid">
+                    <!-- Services will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="admin" class="admin">
+            <div class="container">
+                <h2 class="section-title">Admin Dashboard</h2>
+                <p class="section-subtitle">Manage your shopping cart system</p>
+                
+                <div class="admin-grid">
+                    <!-- Orders Management -->
+                    <div class="admin-card">
+                        <h3><i class="fas fa-shopping-bag"></i> Orders</h3>
+                        <div class="admin-content">
+                            <div class="admin-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number" id="totalOrders">0</span>
+                                    <span class="stat-label">Total Orders</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="pendingOrders">0</span>
+                                    <span class="stat-label">Pending</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="completedOrders">0</span>
+                                    <span class="stat-label">Completed</span>
+                                </div>
+                            </div>
+                            <button class="admin-btn" onclick="viewAllOrders()">
+                                <i class="fas fa-eye"></i>
+                                View All Orders
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Subscriptions Management -->
+                    <div class="admin-card">
+                        <h3><i class="fas fa-users"></i> Subscriptions</h3>
+                        <div class="admin-content">
+                            <div class="admin-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number" id="totalSubscriptions">0</span>
+                                    <span class="stat-label">Active Subscriptions</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="trialSubscriptions">0</span>
+                                    <span class="stat-label">Trial Period</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="vipSubscriptions">0</span>
+                                    <span class="stat-label">VIP Members</span>
+                                </div>
+                            </div>
+                            <button class="admin-btn" onclick="viewAllSubscriptions()">
+                                <i class="fas fa-eye"></i>
+                                View All Subscriptions
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Design Forms Management -->
+                    <div class="admin-card">
+                        <h3><i class="fas fa-palette"></i> Design Forms</h3>
+                        <div class="admin-content">
+                            <div class="admin-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number" id="totalDesignForms">0</span>
+                                    <span class="stat-label">Total Submissions</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="pendingDesignForms">0</span>
+                                    <span class="stat-label">Pending Review</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="completedDesignForms">0</span>
+                                    <span class="stat-label">Completed</span>
+                                </div>
+                            </div>
+                            <button class="admin-btn" onclick="viewAllDesignForms()">
+                                <i class="fas fa-eye"></i>
+                                View All Submissions
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Invoices Management -->
+                    <div class="admin-card">
+                        <h3><i class="fas fa-file-invoice"></i> Invoices</h3>
+                        <div class="admin-content">
+                            <div class="admin-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number" id="totalInvoices">0</span>
+                                    <span class="stat-label">Total Invoices</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="pendingInvoices">0</span>
+                                    <span class="stat-label">Pending Payment</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="paidInvoices">0</span>
+                                    <span class="stat-label">Paid</span>
+                                </div>
+                            </div>
+                            <button class="admin-btn" onclick="viewAllInvoices()">
+                                <i class="fas fa-eye"></i>
+                                View All Invoices
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- System Settings -->
+                    <div class="admin-card">
+                        <h3><i class="fas fa-cog"></i> Settings</h3>
+                        <div class="admin-content">
+                            <div class="admin-actions">
+                                <button class="admin-btn" onclick="openSystemSettings()">
+                                    <i class="fas fa-cog"></i>
+                                    System Settings
+                                </button>
+                                <button class="admin-btn" onclick="openPaymentSettings()">
+                                    <i class="fas fa-credit-card"></i>
+                                    Payment Settings
+                                </button>
+                                <button class="admin-btn" onclick="openEmailSettings()">
+                                    <i class="fas fa-envelope"></i>
+                                    Email Settings
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics -->
+                    <div class="admin-card">
+                        <h3><i class="fas fa-chart-bar"></i> Analytics</h3>
+                        <div class="admin-content">
+                            <div class="admin-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number" id="totalRevenue">$0</span>
+                                    <span class="stat-label">Total Revenue</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="monthlyRevenue">$0</span>
+                                    <span class="stat-label">This Month</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="totalCustomers">0</span>
+                                    <span class="stat-label">Total Customers</span>
+                                </div>
+                            </div>
+                            <button class="admin-btn" onclick="viewAnalytics()">
+                                <i class="fas fa-chart-line"></i>
+                                View Analytics
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Testing -->
+                    <div class="admin-card">
+                        <h3><i class="fas fa-vial"></i> Testing</h3>
+                        <div class="admin-content">
+                            <div class="admin-actions">
+                                <button class="admin-btn" onclick="addSampleData()">
+                                    <i class="fas fa-plus"></i>
+                                    Add Sample Data
+                                </button>
+                                <button class="admin-btn" onclick="clearAllData()">
+                                    <i class="fas fa-trash"></i>
+                                    Clear All Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Modals -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content admin-modal">
+            <div class="modal-header">
+                <h3 id="adminModalTitle">Admin Panel</h3>
+                <button class="close-modal" id="closeAdminModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="adminModalContent">
+                    <!-- Admin content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sneaker Checkout Modal -->
+    <div class="modal" id="sneakerCheckoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Sneaker Order</h3>
+                <button class="close-modal" id="closeSneakerModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary">
+                    <h4>Order Summary</h4>
+                    <div id="sneakerOrderItems"></div>
+                    <div class="order-total">
+                        <span>Total:</span>
+                        <span id="sneakerOrderTotal">$0.00</span>
+                    </div>
+                </div>
+                <div class="payment-options">
+                    <h4>Choose Payment Method</h4>
+                    <div class="payment-buttons">
+                        <button class="payment-btn square-btn" onclick="processSquarePayment()">
+                            <i class="fas fa-credit-card"></i>
+                            Pay with Card
+                        </button>
+                        <button class="payment-btn moonpay-btn" onclick="processMoonPayPayment()">
+                            <i class="fab fa-bitcoin"></i>
+                            Pay with Crypto
+                        </button>
+                        <button class="payment-btn moonpay-offramp-btn" onclick="processMoonPayOffRamp()">
+                            <i class="fas fa-exchange-alt"></i>
+                            Sell Crypto for Fiat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscription Checkout Modal -->
+    <div class="modal" id="subscriptionCheckoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Subscription</h3>
+                <button class="close-modal" id="closeSubscriptionModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary">
+                    <h4>Subscription Summary</h4>
+                    <div id="subscriptionOrderItems"></div>
+                    <div class="order-total">
+                        <span>Total:</span>
+                        <span id="subscriptionOrderTotal">$0.00</span>
+                    </div>
+                </div>
+                <form id="subscriptionForm" class="checkout-form">
+                    <div class="form-group">
+                        <label for="subscriptionName">Full Name</label>
+                        <input type="text" id="subscriptionName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subscriptionEmail">Email</label>
+                        <input type="email" id="subscriptionEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subscriptionPhone">Phone (Optional)</label>
+                        <input type="tel" id="subscriptionPhone">
+                    </div>
+                    <div class="payment-options">
+                        <h4>Choose Payment Method</h4>
+                        <div class="payment-buttons">
+                            <button type="button" class="payment-btn square-btn" onclick="processSubscriptionPayment('square')">
+                                <i class="fas fa-credit-card"></i>
+                                Pay with Card
+                            </button>
+                            <button type="button" class="payment-btn moonpay-btn" onclick="processSubscriptionPayment('moonpay')">
+                                <i class="fab fa-bitcoin"></i>
+                                Pay with Crypto
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Checkout Modal -->
+    <div class="modal" id="serviceCheckoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Service Order</h3>
+                <button class="close-modal" id="closeServiceModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary">
+                    <h4>Service Summary</h4>
+                    <div id="serviceOrderItems"></div>
+                    <div class="order-total">
+                        <span>Total:</span>
+                        <span id="serviceOrderTotal">$0.00</span>
+                    </div>
+                </div>
+                <div class="payment-options">
+                    <h4>Choose Payment Method</h4>
+                    <div class="payment-buttons">
+                        <button class="payment-btn square-btn" onclick="processServicePayment('square')">
+                            <i class="fas fa-credit-card"></i>
+                            Pay with Card
+                        </button>
+                        <button class="payment-btn moonpay-btn" onclick="processServicePayment('moonpay')">
+                            <i class="fab fa-bitcoin"></i>
+                            Pay with Crypto
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design Form Modal -->
+    <div class="modal" id="designFormModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Digital Design Consultation</h3>
+                <button class="close-modal" id="closeDesignModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="designForm" class="design-form">
+                    <div class="form-section">
+                        <h4>Basic Contact Info</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="designName">Name *</label>
+                                <input type="text" id="designName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="designEmail">Email *</label>
+                                <input type="email" id="designEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="designPhone">Phone (Optional)</label>
+                            <input type="tel" id="designPhone">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Sneaker Base Options</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sneakerBrand">Brand/Model Preference *</label>
+                                <select id="sneakerBrand" required>
+                                    <option value="">Select Brand/Model</option>
+                                    <option value="nike-af1-low">Nike Air Force 1 Low</option>
+                                    <option value="nike-af1-high">Nike Air Force 1 High</option>
+                                    <option value="adidas-shell">Adidas Shell Toe</option>
+                                    <option value="converse">Converse</option>
+                                    <option value="nike-dunks-low">Nike Dunks Low</option>
+                                    <option value="nike-dunks-high">Nike Dunks High</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="sneakerSize">Size (US) *</label>
+                                <select id="sneakerSize" required>
+                                    <option value="">Select Size</option>
+                                    <!-- Sizes will be populated dynamically -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="sneakerGender">Gender *</label>
+                            <select id="sneakerGender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Design Preferences</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="colorScheme">Preferred Color Scheme</label>
+                                <input type="text" id="colorScheme" placeholder="e.g., Blue and Gold, Red and Black">
+                            </div>
+                            <div class="form-group">
+                                <label for="designTheme">Theme/Style</label>
+                                <select id="designTheme">
+                                    <option value="">Select Theme</option>
+                                    <option value="urban">Urban</option>
+                                    <option value="minimal">Minimal</option>
+                                    <option value="retro">Retro</option>
+                                    <option value="sporty">Sporty</option>
+                                    <option value="cartoon">Cartoon</option>
+                                    <option value="floral">Floral</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="inspirationImages">Inspiration Images</label>
+                            <input type="file" id="inspirationImages" multiple accept="image/*">
+                            <small>Upload reference images (max 10MB total)</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="designPlacement">Design Placement</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" value="lateral"> Lateral Side</label>
+                                <label><input type="checkbox" value="medial"> Medial Side</label>
+                                <label><input type="checkbox" value="tongue"> Tongue</label>
+                                <label><input type="checkbox" value="heel"> Heel</label>
+                                <label><input type="checkbox" value="toe-box"> Toe Box</label>
+                                <label><input type="checkbox" value="sole"> Sole</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Personalization</h4>
+                        <div class="form-group">
+                            <label for="customText">Name/Initials/Text to Include</label>
+                            <input type="text" id="customText" placeholder="e.g., Your name or initials">
+                        </div>
+                        <div class="form-group">
+                            <label for="fontStyle">Font Style</label>
+                            <select id="fontStyle">
+                                <option value="standard">Standard Font</option>
+                                <option value="handwritten">Handwritten Style</option>
+                                <option value="custom">Custom Font</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="graphicsImages">Graphics/Images to Incorporate</label>
+                            <input type="file" id="graphicsImages" multiple accept="image/*">
+                        </div>
+                        <div class="form-group">
+                            <label for="designStory">Special Meaning or Story</label>
+                            <textarea id="designStory" rows="3" placeholder="Tell us about the meaning behind your design..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="detailLevel">Preferred Level of Detail</label>
+                            <select id="detailLevel">
+                                <option value="simple">Simple</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="highly-detailed">Highly Detailed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Material Preferences</h4>
+                        <div class="form-group">
+                            <label for="finishes">Finishes</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" value="matte"> Matte</label>
+                                <label><input type="checkbox" value="glossy"> Glossy</label>
+                                <label><input type="checkbox" value="metallic"> Metallic</label>
+                                <label><input type="checkbox" value="glitter"> Glitter</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Budget/Price Range</h4>
+                        <div class="form-group">
+                            <label for="budgetRange">Estimated Budget</label>
+                            <select id="budgetRange" required>
+                                <option value="">Select Budget Range</option>
+                                <!-- Budget ranges will be populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Additional Notes</h4>
+                        <div class="form-group">
+                            <textarea id="additionalNotes" rows="4" placeholder="Anything else you'd like us to know..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Consent/Agreements</h4>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="termsAgreement" required>
+                                I have read and agree to the Terms and Conditions.
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="photoConsent">
+                                I give permission for my customized sneaker design to be photographed and shared on the company's social media and marketing materials.
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-credit-card"></i>
+                            Submit Design Consultation ($19.99)
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Creator Modal -->
+    <div class="modal" id="invoiceCreatorModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Create Invoice</h3>
+                <button class="close-modal" id="closeInvoiceModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="invoiceForm" class="invoice-form">
+                    <div class="form-section">
+                        <h4>Client Information</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="clientName">Client Name *</label>
+                                <input type="text" id="clientName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientEmail">Client Email *</label>
+                                <input type="email" id="clientEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientAddress">Shipping Address</label>
+                            <textarea id="clientAddress" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Order Details</h4>
+                        <div id="invoiceItems">
+                            <div class="invoice-item">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Item Description *</label>
+                                        <input type="text" class="item-description" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Quantity *</label>
+                                        <input type="number" class="item-quantity" min="1" value="1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Price *</label>
+                                        <input type="number" class="item-price" step="0.01" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="add-item-btn" onclick="addInvoiceItem()">
+                            <i class="fas fa-plus"></i> Add Item
+                        </button>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Additional Information</h4>
+                        <div class="form-group">
+                            <label for="invoiceNotes">Notes</label>
+                            <textarea id="invoiceNotes" rows="3" placeholder="Special requests, rush order fees, etc."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="invoiceDueDate">Due Date</label>
+                            <input type="date" id="invoiceDueDate">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Create & Send Invoice
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Purchase</h3>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary">
+                    <h4>Order Summary</h4>
+                    <div id="orderItems"></div>
+                    <div class="order-total">
+                        <span>Total:</span>
+                        <span id="orderTotal">$0.00</span>
+                    </div>
+                </div>
+                <div class="payment-options">
+                    <h4>Choose Payment Method</h4>
+                    <div class="payment-buttons">
+                        <button class="payment-btn square-btn" onclick="processSquarePayment()">
+                            <i class="fas fa-credit-card"></i>
+                            Pay with Card
+                        </button>
+                        <button class="payment-btn moonpay-btn" onclick="processMoonPayPayment()">
+                            <i class="fab fa-bitcoin"></i>
+                            Pay with Crypto
+                        </button>
+                        <button class="payment-btn moonpay-offramp-btn" onclick="processMoonPayOffRamp()">
+                            <i class="fas fa-exchange-alt"></i>
+                            Sell Crypto for Fiat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div class="modal" id="imageZoomModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Product Image</h3>
+                <button class="close-modal" id="closeImageModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="image-zoom-container">
+                    <img id="zoomedImage" src="" alt="Product Image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Payment Containers -->
+    <div id="card-container"></div>
+    <div id="moonpay-container"></div>
+    <div id="moonpay-offramp-container"></div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/payments.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html> 
